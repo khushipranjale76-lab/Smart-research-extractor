@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Smart Research Extractor</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">SR</div>
+            <span>Smart Research</span>
+        </div>
+
+        <p class="sidebar-label">MENU</p>
+
+        <a href="/dashboard" class="side-link active">
+            ▣ Overview
+        </a>
+
+        <a href="/" class="side-link">
+            ＋ Analyze Document
+        </a>
+
+        <a href="/how-it-works" class="side-link">
+            ⓘ How It Works
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-box">
+                <div class="profile-avatar">
+                    {{ session.get('username', 'U')[0]|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ session.get('username') }}</strong>
+                    <small>Student Account</small>
+                </div>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="side-link">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <small>DASHBOARD / OVERVIEW</small>
+
+            <h1>Welcome back!</h1>
+             <h2 class="dashboard-username">
+                {{ session.get('username') }}
+            </h2>
+            <div style="text-align: center; margin: 20px auto;">
+    <img
+        src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f"
+        alt="Research books and academic library"
+        style="width: 100%; max-width: 975px; height: 330px; object-fit: cover; border-radius: 16px;"
+    >
+</div>
+           
+
+            <p>Manage and analyze your research documents.</p>
+        </header>
+
+        <!-- UPLOAD CARD -->
+        <section class="upload-dashboard-card">
+
+            <div class="upload-card-content">
+
+                <span class="card-tag">RESEARCH WORKSPACE</span>
+
+                <h2>Make Research Simple.</h2>
+
+                <p>
+                    Upload lengthy research papers and get
+                    their important information in less time.
+                </p>
+
+                <a href="/" class="dashboard-upload-btn">
+                    + Analyze New Document
+                </a>
+
+            </div>
+
+            <div class="upload-card-icon">📄</div>
+
+        </section>
+
+        <!-- DOCUMENT CARDS -->
+        <section class="dashboard-section">
+
+            <h2>Supported Documents</h2>
+
+            <div class="dashboard-card-grid">
+
+                <div class="info-card">
+                    <div class="info-icon pdf-icon">PDF</div>
+                    <h3>PDF Documents</h3>
+                    <p>Upload research papers and reports.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon ppt-icon">PPT</div>
+                    <h3>PowerPoint</h3>
+                    <p>Extract details from presentations.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon tech-icon">100</div>
+                    <h3>100 MB Limit</h3>
+                    <p>Upload documents up to 100 MB.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXTRACTION FEATURES -->
+        <section class="dashboard-section">
+
+            <h2>What You Can Extract</h2>
+
+            <div class="extract-card">
+
+                <div class="extract-item">
+                    <span>✦</span>
+                    <div>
+                        <strong>Research Summary</strong>
+                        <p>Understand the main idea quickly.</p>
+                    </div>
+                </div>
+
+                <div class="extract-item">
+                    <span>⌘</span>
+                    <div>
+                        <strong>Technologies Used</strong>
+                        <p>Find programming languages and software.</p>
+                    </div>
+                </div>
+
+                <div class="extract-item">
+                    <span>◎</span>
+                    <div>
+                        <strong>Problem & Methodology</strong>
+                        <p>Identify the research problem and approach.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            Smart Research Extractor © 2026
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

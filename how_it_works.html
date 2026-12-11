@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | Smart Research Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="page-shell">
+
+    
+
+<nav class="navbar">
+    <div class="brand-mark">SR</div>
+    <span>Smart Research Extractor</span>
+
+    <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+
+    <a href="{{ url_for('how_it_works') }}" class="nav-link">
+        How It Works
+    </a>
+
+    {% if session.get('user_id') %}
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            Dashboard
+        </a>
+
+        <span class="account-greeting">
+            Hi, {{ session.get('username') }}
+        </span>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-link">Register</a>
+
+    {% endif %}
+</nav>
+
+
+    <section class="hero">
+        <div class="eyebrow">SIMPLE THREE-STEP PROCESS</div>
+
+        <h1>
+            How It <span>Works</span>
+        </h1>
+
+        <p>
+            Extract important information from your research
+            documents in three simple steps.
+        </p>
+    </section>
+    <div style="text-align: center; margin: 20px auto;">
+    <img
+        src="https://images.unsplash.com/photo-1516979187457-637abb4f9353"
+        alt="Research and studying workspace"
+        style="width: 100%; max-width: 975px; height: 300px; object-fit: cover; border-radius: 16px;"
+    >
+</div>
+
+    <section class="steps-container">
+
+        <div class="step-card">
+            <div class="step-icon">↑</div>
+            <div class="step-number">STEP 01</div>
+            <h2>Upload</h2>
+            <p>
+                Upload your research paper or PowerPoint
+                presentation in PDF or PPTX format.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">⌕</div>
+            <div class="step-number">STEP 02</div>
+            <h2>Extract</h2>
+            <p>
+                Our system reads the document and identifies
+                important information such as author, title,
+                software, language and algorithm.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">✓</div>
+            <div class="step-number">STEP 03</div>
+            <h2>Review</h2>
+            <p>
+                View the extracted information, edit the
+                details if required and download your report.
+            </p>
+        </div>
+
+    </section>
+
+    <div class="center-action">
+        <a href="/" class="primary-btn action-link">
+            Start Extracting →
+        </a>
+    </div>
+
+    <footer>
+        Smart Research Extractor
+    </footer>
+
+</main>
+
+</body>
+</html>

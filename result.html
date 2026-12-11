@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extracted Details | Smart Research Extractor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page-shell result-shell">
+    
+<nav class="navbar">
+    <div class="brand-mark">SR</div>
+    <span>Smart Research Extractor</span>
+
+    <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+
+    <a href="{{ url_for('how_it_works') }}" class="nav-link">
+        How It Works
+    </a>
+
+    {% if session.get('user_id') %}
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            Dashboard
+        </a>
+
+        <span class="account-greeting">
+            Hi, {{ session.get('username') }}
+        </span>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-link">Register</a>
+
+    {% endif %}
+</nav>
+
+    <section class="result-heading">
+      <div class="eyebrow">ANALYSIS COMPLETE</div>
+      <h1>Your extracted <span>information.</span></h1>
+      <p>Review the details below. You can edit any field before downloading the report.</p>
+      <div class="source-pill">▤ {{ details.source_file }}</div>
+    </section>
+    <form action="/download-csv" method="POST" id="resultForm">
+      <div class="details-grid">
+        {% set items = [
+          ('author','Author Name','Person or research team'),
+          ('software','Software Used','Tools and software detected'),
+          ('language','Programming Language','Languages detected'),
+          ('title','Title','Document or project title'),
+          ('problem','Problem Statement','Problem described in the document'),
+          ('algorithm','Algorithm / Methodology','Approach or method described'),
+          ('abstract','Abstract / Summary','Short overview, if available')
+        ] %}
+        {% for key, label, hint in items %}
+          <section class="detail-card {% if key in ['problem','algorithm','abstract'] %}wide{% endif %}">
+            <div class="card-top"><span class="field-number">{{ "%02d"|format(loop.index) }}</span><span class="field-hint">{{ hint }}</span></div>
+            <label for="{{ key }}">{{ label }}</label>
+            <textarea id="{{ key }}" name="{{ key }}" rows="{{ 4 if key in ['problem','algorithm','abstract'] else 2 }}">{{ details[key] }}</textarea>
+          </section>
+        {% endfor %}
+      </div>
+      <input type="hidden" name="source_file" value="{{ details.source_file }}">
+      <div class="result-actions">
+        <button class="primary-btn" type="submit">Download CSV report <span>↓</span></button>
+        <button class="secondary-btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </form>
+    <p class="disclaimer">Note: Extraction uses text patterns and keyword matching. Always verify the results; details that are not clearly present may show as “Not found”. Scanned PDFs require OCR.</p>
+    <footer>Smart Research Extractor · Academic Mini Project</footer>
+  </main>
+</body>
+</html>

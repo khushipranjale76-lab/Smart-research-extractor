@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Research Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="page-shell">
+
+    
+
+<nav class="navbar">
+    <div class="brand-mark">SR</div>
+    <span>Smart Research Extractor</span>
+
+    <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+
+    <a href="{{ url_for('how_it_works') }}" class="nav-link">
+        How It Works
+    </a>
+
+    {% if session.get('user_id') %}
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            Dashboard
+        </a>
+
+        <span class="account-greeting">
+            Hi, {{ session.get('username') }}
+        </span>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-link">Register</a>
+
+    {% endif %}
+</nav>
+
+
+    <section class="hero">
+        <div class="eyebrow">DOCUMENT INTELLIGENCE PLATFORM</div>
+
+        <h1>
+            Smart Research Extractor<br>
+            <span>Turn Documents Into Useful Insights.</span>
+        </h1>
+
+        <p>
+            Upload your PowerPoint presentation or research paper.
+            Automatically extract important information into
+            one clean, organized report.
+            <div style="text-align: center; margin: 20px auto;">
+    <img
+        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+        alt="Digital technology and data network"
+        style="width: 100%; max-width: 650px; height: 230px; object-fit: cover; border-radius: 14px;"
+    >
+</div>
+        
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="upload-card">
+        <div class="upload-icon">↑</div>
+
+        <h2>Upload Your Document</h2>
+
+        <p class="muted">
+            Supported formats: PDF and PPTX · Maximum size: 100 MB
+        </p>
+
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+
+            <label class="drop-zone" for="document">
+                <span class="file-symbol">▤</span>
+
+                <strong id="fileName">
+                    Choose a file or drag it here
+                </strong>
+
+                <small>PDF / PPTX</small>
+
+                <input
+                    type="file"
+                    id="document"
+                    name="document"
+                    accept=".pdf,.pptx"
+                    required
+                >
+            </label>
+
+            <button class="primary-btn" type="submit">
+                Extract Information →
+            </button>
+
+        </form>
+
+        <div class="privacy-note">
+            Your uploaded file is processed temporarily.
+        </div>
+    </section>
+
+    <footer>
+        Smart Research Extractor
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

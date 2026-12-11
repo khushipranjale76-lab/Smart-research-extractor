@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Login | Smart Project Extractor</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="page-shell auth-shell">
+
+<nav class="navbar">
+    <div class="brand-mark">SR</div>
+    <span>Smart Research Extractor</span>
+
+    <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+
+    <a href="{{ url_for('how_it_works') }}" class="nav-link">
+        How It Works
+    </a>
+
+    {% if session.get('user_id') %}
+
+        <a href="{{ url_for('dashboard') }}" class="nav-link">
+            Dashboard
+        </a>
+
+        <span class="account-greeting">
+            Hi, {{ session.get('username') }}
+        </span>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-link">Register</a>
+
+    {% endif %}
+</nav>
+
+<section class="auth-card"><div class="eyebrow">WELCOME BACK</div><h1>Login to your <span>account.</span></h1><p class="auth-intro">Sign in to access your Smart Project Extractor account.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+<form method="POST"><label for="email">Email address</label><input class="auth-input" id="email" name="email" type="email" autocomplete="email" required placeholder="Enter your email"><label for="password">Password</label><input class="auth-input" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button class="primary-btn" type="submit">Login →</button></form>
+<p class="auth-switch">Don't have an account? <a href="{{ url_for('register') }}">Create an account</a></p></section><footer>Smart Project Extractor</footer></main></body></html>
