@@ -1,161 +1,341 @@
-# 📚 Smart Research Extractor
+# SMART RESEARCH EXTRACTOR
 
-A Flask web app that reads a **PDF research paper** or **PPTX presentation** and automatically pulls out the key details, so you don't have to skim the whole document. Built as a CEP mini-project.
+## 1. Introduction
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-users.db-003B57?logo=sqlite&logoColor=white)
-![License](https://img.shields.io/badge/Status-Academic%20Project-4169e1)
+Smart Research Extractor is a web-based application developed to simplify the process of extracting important information from research documents. Students and researchers often work with lengthy research papers, project reports and PowerPoint presentations. Finding specific information manually can take a lot of time and effort.
 
-![Result page](docs/images/result.png)
+This project provides a simple solution by allowing users to upload PDF and PPTX files and automatically extract important details such as title, author, software used, programming language, problem statement, algorithm, methodology and abstract.
 
----
+The extracted information is displayed in an organized format. Users can review and edit the extracted details and download the final information as a CSV report.
 
-## ✨ Features
+## 2. Problem Statement
 
-- 🔐 **User registration & login** (SQLite, passwords stored as secure hashes)
-- 📄 **Upload PDF or PPTX** files (up to **100 MB**)
-- 🔍 **Extracts 7 details:** Author, Software used, Programming language, Title, Problem statement, Algorithm / Methodology, Abstract / Summary
-- ✏️ **Editable results**: review and correct every field before exporting
-- ⬇️ **Export** as a CSV report, or print / save as PDF from the browser
-- 🙅 **No made-up answers**: if something isn't found, it shows `Not found`
-- 🗑️ Uploaded files are deleted right after processing
+Research documents usually contain a large amount of information. Students and researchers need to read complete documents to find specific details.
 
----
+Manual extraction creates several problems:
+- It takes more time to read lengthy documents.
+- Important information can be missed.
+- Organizing extracted information manually is difficult.
+- Comparing information from documents requires extra effort.
+- Preparing structured reports takes additional time.
 
-## 🖼️ Screenshots
+Therefore, a simple automated system is required to extract and organize important research information.
 
-| Login | Register |
-|:---:|:---:|
-| ![Login](docs/images/login.png) | ![Register](docs/images/register.png) |
+## 3. Proposed Solution
 
-| Dashboard | Upload page |
-|:---:|:---:|
-| ![Dashboard](docs/images/dashboard.png) | ![Upload](docs/images/upload.png) |
+Smart Research Extractor provides an easy-to-use web platform where users can upload research documents in PDF or PPTX format.
 
-| How it works |
-|:---:|
-| ![How it works](docs/images/how-it-works.png) |
+The system reads the document, processes its text and identifies important information using text patterns and keyword matching.
 
-> Screenshots use a small demo PPTX (`Smart Attendance System Using Face Recognition`) and a demo account.
+The extracted information is presented in separate fields. Users can verify, edit and download the results as a CSV file.
 
----
+## 4. Objectives
 
-## 🔄 How it works
+- To reduce manual effort in reading research documents.
+- To extract important research information automatically.
+- To support PDF and PPTX file formats.
+- To identify important project and research details.
+- To provide a simple and user-friendly interface.
+- To allow users to edit extracted information.
+- To generate downloadable CSV reports.
+- To save time for students and researchers.
 
-![Workflow](docs/images/workflow.png)
+## 5. Main Features
 
-1. Log in or register.
-2. Upload a PDF or PPTX file.
-3. Text is extracted with **PyMuPDF** (PDF) or **python-pptx** (slides and tables).
-4. The text is cleaned, then each field is detected using labelled lines (like `Author: ...`), section headings and keyword lists.
-5. You review and edit the results.
-6. Download the CSV or print to PDF.
+### 5.1 User Registration
+New users can create an account using a username, email address and password.
 
-### How each field is detected
+### 5.2 User Login
+Registered users can securely log in using their email and password.
 
-![Detection strategies](docs/images/detection-strategies.png)
+### 5.3 Dashboard
+The dashboard provides access to document analysis, supported file information and project features.
 
-The chart shows how many detection strategies `app.py` uses per field: a **label pattern** (e.g. `Title: ...`) first, then a **fallback** (section heading, known tool/language list, or first meaningful line). Author has no fallback on purpose, because guessing names is unreliable, so it shows `Not found` instead.
+### 5.4 Document Upload
+Users can upload research documents in:
+- PDF (.pdf)
+- PowerPoint (.pptx)
 
----
+Maximum upload size: 100 MB.
 
-## 🛠️ Tech stack
+### 5.5 Automatic Text Extraction
+The application extracts readable text from PDF documents and PowerPoint presentations.
 
-| Part | Technology |
-|---|---|
-| Backend | Python, Flask |
-| PDF reading | PyMuPDF |
-| PPTX reading | python-pptx |
-| Database | SQLite (`users.db`) |
-| Auth | Flask sessions + Werkzeug password hashing |
-| Frontend | HTML, CSS, JavaScript (Jinja2 templates) |
+### 5.6 Research Information Extraction
+The system identifies:
+- Research Title
+- Author Name
+- Software Used
+- Programming Language
+- Problem Statement
+- Algorithm / Methodology
+- Abstract / Summary
 
----
+### 5.7 Editable Results
+Users can review and edit extracted information before downloading the report.
 
-## 🚀 Setup
+### 5.8 CSV Report Download
+The extracted details can be downloaded in CSV format for further use.
 
-**Requirements:** Python 3.10 or newer. Internet is only needed for Google Fonts (the app works without it).
+### 5.9 Logout
+Users can securely end their current session using the logout option.
 
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd smart_research_extractor
+## 6. Technologies Used
 
-# 2. Create a virtual environment
-python -m venv venv
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+- Jinja2 Templates
 
-# 3. Activate it
-venv\Scripts\activate          # Windows (Command Prompt)
-# source venv/bin/activate     # macOS / Linux
+### Backend
+- Python
+- Flask Framework
 
-# 4. Install dependencies
-pip install -r requirements.txt
+### Database
+- SQLite
 
-# 5. Run the app
-python app.py
-```
+### Python Libraries
+- PyMuPDF: Extracts text from PDF documents.
+- python-pptx: Reads PowerPoint presentations.
+- Werkzeug: Provides password hashing and file-related utilities.
 
-Open **http://127.0.0.1:5000** in your browser.
+## 7. System Requirements
 
-> The `users.db` file is created automatically on first run.
+### Hardware Requirements
+- Computer or Laptop
+- Minimum 4 GB RAM recommended
+- Internet connection for initial setup and access to external resources
 
----
+### Software Requirements
+- Python 3.10 or later recommended
+- Visual Studio Code
+- Modern Web Browser
+- pip package manager
 
-## 🧪 How to test
+## 8. System Architecture
 
-1. Register a new account, then log in.
-2. Upload a text-based PDF research paper or a `.pptx` file.
-3. Check the extracted details on the result page and edit if needed.
-4. Click **Download CSV report** or **Print / Save as PDF**.
+The application follows a simple client-server architecture.
 
-Tip: slides or papers that use labelled lines such as `Title:`, `Author:`, `Software Used:`, `Programming Language:` give the best results.
+1. User interacts with the web interface.
+2. Flask receives the uploaded document.
+3. The backend checks the file format.
+4. PyMuPDF or python-pptx extracts document text.
+5. Text cleaning removes unnecessary spaces and formatting.
+6. Pattern matching and keyword detection identify important details.
+7. Extracted results are displayed on the result page.
+8. User can edit and download the CSV report.
 
----
+## 9. Project Workflow
 
-## 📁 Project structure
+User Registration / Login  
+↓  
+Open Dashboard  
+↓  
+Upload PDF or PPTX Document  
+↓  
+Validate File Format  
+↓  
+Extract Document Text  
+↓  
+Clean and Process Text  
+↓  
+Identify Important Information  
+↓  
+Display Extracted Results  
+↓  
+Review and Edit Information  
+↓  
+Download CSV Report
 
-```text
+## 10. Information Extraction Methodology
+
+### Step 1: Document Upload
+The user selects and uploads a PDF or PPTX file.
+
+### Step 2: File Validation
+The system checks the uploaded file extension and accepts only supported formats.
+
+### Step 3: Text Extraction
+- PDF files are processed using PyMuPDF.
+- PPTX files are processed using python-pptx.
+
+### Step 4: Text Cleaning
+Unnecessary spaces, null characters and extra blank lines are removed.
+
+### Step 5: Information Identification
+Regular expressions and keyword matching are used to identify relevant information.
+
+### Step 6: Result Generation
+The extracted information is organized into separate fields.
+
+### Step 7: Report Download
+Users can download the final information in CSV format.
+
+## 11. Project Directory Structure
+
 smart_research_extractor/
-├── app.py                  # Flask app, auth, extraction logic
+│
+├── app.py
 ├── requirements.txt
 ├── README.md
-├── users.db                # SQLite user database (auto-created)
-├── templates/
-│   ├── index.html          # Upload page
-│   ├── result.html         # Extracted details
-│   ├── dashboard.html      # User dashboard
-│   ├── how_it_works.html
-│   ├── login.html
-│   └── register.html
+├── users.db
+│
 ├── static/
 │   ├── style.css
 │   └── script.js
-└── docs/images/            # Screenshots and graphs used in this README
-```
+│
+├── templates/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── how_it_works.html
+│   └── result.html
+│
+└── uploads/
 
----
+## 12. Database Description
 
-## ⚠️ Limitations
+The project uses SQLite as its database.
 
-- Uses text extraction, headings, regular expressions and keyword matching. It is **not** a full AI model, so unusual wording or layouts can be missed.
-- **Scanned PDFs, handwriting and text inside images are not supported** (these need OCR).
-- Always verify the results before using them.
+A users table is created to store:
+- User ID
+- Username
+- Email
+- Password Hash
+- Account Creation Date
 
-## 🔒 Security notes
+Passwords are stored as password hashes rather than plain text.
 
-- Set your own `SECRET_KEY` environment variable before any public deployment. The built-in key is for development only.
-- Keep `users.db` private. Consider adding it to `.gitignore` so user accounts are not published on GitHub.
-- Turn off `debug=True` in `app.py` when deploying.
+## 13. Advantages
 
-## 🔮 Future improvements
+- Saves time and manual effort.
+- Easy-to-use web interface.
+- Supports PDF and PPTX documents.
+- Extracts multiple types of research information.
+- Allows users to edit results.
+- Provides downloadable CSV reports.
+- Useful for students and researchers.
+- Reduces repetitive document-reading work.
 
-1. OCR support for scanned documents
-2. Better author detection for common paper layouts
-3. DOCX support
-4. AI-assisted extraction with a confidence indicator
-5. Save previous reports per user (with consent)
+## 14. Applications
 
----
+- College project documentation.
+- Academic research.
+- Research paper analysis.
+- Project report preparation.
+- Educational institutions.
+- Student research activities.
+- Basic document information management.
 
-Made as an academic mini-project. © 2026 Smart Research Extractor
+## 15. Limitations
+
+- Currently supports PDF and PPTX formats only.
+- Scanned PDFs require OCR and are not directly supported.
+- Extraction depends on text patterns and keywords.
+- Complex document layouts may affect extraction accuracy.
+- Some information may appear as "Not found".
+- Extracted results should be checked manually.
+- The system does not perform advanced AI-based semantic understanding.
+
+## 16. Future Scope
+
+The project can be improved by adding:
+
+- OCR support for scanned PDF documents.
+- AI-based information extraction.
+- Support for DOCX and TXT files.
+- Multi-language document processing.
+- Advanced research summarization.
+- Keyword-based document search.
+- Multiple document comparison.
+- Improved accuracy and classification.
+- Export options such as PDF and DOCX.
+- Research analytics and visualization dashboard.
+
+## 17. Installation and Setup
+
+### Step 1: Clone the Repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+### Step 2: Open Project Folder
+
+cd smart_research_extractor
+
+### Step 3: Create Virtual Environment
+
+python -m venv venv
+
+### Step 4: Activate Virtual Environment
+
+Windows:
+
+venv\Scripts\activate
+
+### Step 5: Install Required Libraries
+
+pip install -r requirements.txt
+
+### Step 6: Run the Application
+
+python app.py
+
+### Step 7: Open in Browser
+
+http://127.0.0.1:5000
+
+Create an account, log in and upload a PDF or PPTX document to start extracting information.
+
+## 18. Expected Output
+
+The application displays extracted information in an organized result page.
+
+The output includes:
+- Source File Name
+- Author Name
+- Software Used
+- Programming Language
+- Research Title
+- Problem Statement
+- Algorithm / Methodology
+- Abstract / Summary
+
+Users can edit the extracted details and download them as a CSV report.
+
+## 19. Conclusion
+
+Smart Research Extractor is a useful web-based application designed to simplify research document analysis. It reduces the time and effort required to manually search for important information in lengthy PDF and PowerPoint documents.
+
+By using Python, Flask, PyMuPDF and python-pptx, the system extracts and organizes important research details in a structured format.
+
+The project provides a simple, practical and user-friendly solution for students and researchers. In the future, advanced AI and OCR technologies can be integrated to improve the accuracy and capabilities of the system.
+
+## 20. Project Information
+
+Project Name: Smart Research Extractor
+
+Project Type: Web-Based Application
+
+Domain: Research and Document Processing
+
+Backend Language: Python
+
+Framework: Flask
+
+Database: SQLite
+
+Supported Formats: PDF and PPTX
+
+Report Format: CSV
+
+## 21. Author
+
+Developed as an academic project.
+
+Project: Smart Research Extractor
+
+## 22. License
+
+This project is developed for educational and academic purposes. You may add an appropriate open-source license if you want to distribute or reuse the project publicly.
